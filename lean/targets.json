@@ -24,6 +24,30 @@
           "value": "全排列乘积的平均给出随机置换下完成一轮更新时的期望更新矩阵。猜想用半正定序比较这个平均与平均投影矩阵的相应次幂。"
         }
       },
+      "review": {
+        "boundary_cases": "The count is positive. At n = 1 the comparison is equality. Lean includes the zero dimension, where the comparison is trivial on empty matrices.",
+        "correspondence": {
+          "conclusion": "The power of the arithmetic mean minus the average of the ordered permutation products is positive semidefinite.",
+          "correspondence": "The two Lean reciprocal scalar factors reproduce the two averages. The reversed list fixes the order of each word, and the nth power applies to the entire arithmetic mean.",
+          "definitions": "The paper defines Γ as the complete permutation set in (4) and defines the semidefinite order by a matrix difference in §1.3. Symmetry and idempotence express orthogonal projection over the reals.",
+          "hypotheses": "There are n positive in count, finitely many real orthogonal projections with a common dimension. Each satisfies transpose symmetry and matrix idempotence.",
+          "reviewer": "site-review-tTbEVnN32jQPLUQSoi8vhJNoT14waq6T67ZwjbyYvDI",
+          "scope": "The target covers the full conjecture of Sun, Luo, and Ye. The paper proves the first-power bound in Lemma 3. The fixed TrureTuring statement refutes the conjecture.",
+          "source_statement": "Section 3.3, Conjecture 3.1, equation (37), PDF page 20 asks whether the prescribed semidefinite bound holds for every family of real projection matrices."
+        },
+        "dependencies": "The target uses the two listed Mathlib imports. The separate Solution.lean imports the frozen target and cites the registered fixed TrureTuring declaration.",
+        "domains": "The family index is Fin n, the two matrix indices are Fin N, and the entries are real. The finite count and common matrix dimension are independent.",
+        "evidence": {
+          "audit_sha256": "656c58c5505aa6e56b93b47dd9218a6665c2e7f957748bf2a307dc863ef0b208",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c6b906dca77088097c9e408cdb62afa8d2cac98afd17995f27ec91be040acd15"
+        },
+        "nonvacuity": "Every positive dimension admits constant zero and identity families, and the registered counterexample satisfies all projection premises.",
+        "preparer": "site-publication-23caab8389b538b791bb04a9e01fdceaf99636f4",
+        "reviewer": "site-review-tTbEVnN32jQPLUQSoi8vhJNoT14waq6T67ZwjbyYvDI",
+        "source_sha256": "c1535423d50eb72a9f9dccdae49382581cc7e8a52357578fc9493277a8f61895",
+        "target_digest": "1a7247b18cb0067a1300b6b165dbd3b4280fc1f2b83fe9e77a1b2ba2e6cb2af3"
+      },
       "source": {
         "authors": [
           "Ruoyu Sun",
@@ -36,7 +60,7 @@
         "revision": "23caab8389b538b791bb04a9e01fdceaf99636f4",
         "sha256": "c1535423d50eb72a9f9dccdae49382581cc7e8a52357578fc9493277a8f61895"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1a7247b18cb0067a1300b6b165dbd3b4280fc1f2b83fe9e77a1b2ba2e6cb2af3"
     }
   }

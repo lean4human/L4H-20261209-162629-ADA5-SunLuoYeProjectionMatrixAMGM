@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer and $N$ the common matrix dimension.",
+      "id": "family",
+      "lean_fragment": "∀ (n N : ℕ) (P : Fin n → Matrix (Fin N) (Fin N) ℝ),\n    1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $1\\le i\\le n$, let $P_i\\in\\mathbb{R}^{N\\times N}$ be an orthogonal projection, so $P_i^\\top=P_i$ and $P_i^2=P_i$.",
+      "id": "projection",
+      "lean_fragment": "(∀ i, (P i)ᵀ = P i ∧ P i * P i = P i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{n!}\\sum_{\\sigma\\in S_n}P_{\\sigma(n)}P_{\\sigma(n-1)}\\cdots P_{\\sigma(1)}",
+      "id": "permutation-product-average",
+      "lean_fragment": "((n.factorial : ℝ)⁻¹) • ∑ σ : Equiv.Perm (Fin n),\n    (List.ofFn (fun k => P (σ k))).reverse.prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{n!}\\sum_{\\sigma\\in S_n}P_{\\sigma(n)}P_{\\sigma(n-1)}\\cdots P_{\\sigma(1)}\n\\preceq\n\\left(\\frac{1}{n}\\sum_{i=1}^{n}P_i\\right)^n.",
+      "id": "powered-arithmetic-mean",
+      "lean_fragment": "projectionAMGMMean P ^ n - projectionAMGMPermutationAverage P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $X\\preceq Y$ means that $Y-X$ is positive semidefinite.",
+      "id": "semidefinite-comparison",
+      "lean_fragment": "(projectionAMGMMean P ^ n - projectionAMGMPermutationAverage P).PosSemidef",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-23caab8389b538b791bb04a9e01fdceaf99636f4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses equation (37) with real symmetric idempotents and finite averages. The fixed upstream declaration gives a formal disproof using three projections in dimension three.",
+      "credit": "Ruoyu Sun, Zhi-Quan Luo, and Yinyu Ye formulate Conjecture 3.1 and prove the first-power bound in Lemma 3. The fixed TrureTuring declaration supplies the formal refutation.",
+      "motivation": "A randomly ordered coordinate sweep applies an ordered word of projections. An upper bound on the uniform average of those words would improve the convergence estimate for random-permutation coordinate descent.",
+      "statement": "Let $S_n$ be the set of all permutations of $\\{1,\\ldots,n\\}$. Does the following inequality hold for every such family of projections?\n\n$$\n\\frac{1}{n!}\\sum_{\\sigma\\in S_n}P_{\\sigma(n)}P_{\\sigma(n-1)}\\cdots P_{\\sigma(1)}\n\\preceq\n\\left(\\frac{1}{n}\\sum_{i=1}^{n}P_i\\right)^n.\n$$\n\nThe product for $\\sigma$ has $P_{\\sigma(1)}$ as its rightmost factor. Here $X\\preceq Y$ means that $Y-X$ is positive semidefinite.",
+      "title": "Sun–Luo–Ye Conjecture 3.1 on the arithmetic–geometric mean inequality for projection matrices"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用实对称幂等矩阵、有限平均与半正定差形式化原文式（37）。固定上游声明用三个三维投影矩阵给出形式化否证。",
+      "credit": "Ruoyu Sun、Zhi-Quan Luo 和 Yinyu Ye 提出猜想 3.1，并在引理 3 证明以算术平均的一次幂为上界。固定的 TrureTuring 声明给出猜想的形式化否证。",
+      "motivation": "随机置换坐标下降的一轮更新由按次序相乘的投影矩阵表示。作者希望通过估计这些乘积的全排列平均来改进收敛率。",
+      "statement": "记 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全排列集合。下列不等式是否对每组满足假设的投影矩阵都成立？\n\n$$\n\\frac{1}{n!}\\sum_{\\sigma\\in S_n}P_{\\sigma(n)}P_{\\sigma(n-1)}\\cdots P_{\\sigma(1)}\n\\preceq\n\\left(\\frac{1}{n}\\sum_{i=1}^{n}P_i\\right)^n.\n$$\n\n在 $\\sigma$ 对应的乘积中，$P_{\\sigma(1)}$ 是最右侧的因子。这里 $X\\preceq Y$ 表示 $Y-X$ 半正定。",
+      "title": "Sun–Luo–Ye 投影矩阵算术平均–几何平均猜想 3.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162629-ADA5-SunLuoYeProjectionMatrixAMGM",
+  "review_scope": {
+    "boundary_cases": "The count is positive. At n = 1 the comparison is equality. Lean includes the zero dimension, where the comparison is trivial on empty matrices.",
+    "correspondence": {
+      "conclusion": "The power of the arithmetic mean minus the average of the ordered permutation products is positive semidefinite.",
+      "correspondence": "The two Lean reciprocal scalar factors reproduce the two averages. The reversed list fixes the order of each word, and the nth power applies to the entire arithmetic mean.",
+      "definitions": "The paper defines Γ as the complete permutation set in (4) and defines the semidefinite order by a matrix difference in §1.3. Symmetry and idempotence express orthogonal projection over the reals.",
+      "hypotheses": "There are n positive in count, finitely many real orthogonal projections with a common dimension. Each satisfies transpose symmetry and matrix idempotence.",
+      "reviewer": "site-review-tTbEVnN32jQPLUQSoi8vhJNoT14waq6T67ZwjbyYvDI",
+      "scope": "The target covers the full conjecture of Sun, Luo, and Ye. The paper proves the first-power bound in Lemma 3. The fixed TrureTuring statement refutes the conjecture.",
+      "source_statement": "Section 3.3, Conjecture 3.1, equation (37), PDF page 20 asks whether the prescribed semidefinite bound holds for every family of real projection matrices."
+    },
+    "dependencies": "The target uses the two listed Mathlib imports. The separate Solution.lean imports the frozen target and cites the registered fixed TrureTuring declaration.",
+    "domains": "The family index is Fin n, the two matrix indices are Fin N, and the entries are real. The finite count and common matrix dimension are independent.",
+    "nonvacuity": "Every positive dimension admits constant zero and identity families, and the registered counterexample satisfies all projection premises.",
+    "preparer": "site-publication-23caab8389b538b791bb04a9e01fdceaf99636f4",
+    "reviewer": "site-review-tTbEVnN32jQPLUQSoi8vhJNoT14waq6T67ZwjbyYvDI",
+    "source_sha256": "c1535423d50eb72a9f9dccdae49382581cc7e8a52357578fc9493277a8f61895",
+    "target_digest": "1a7247b18cb0067a1300b6b165dbd3b4280fc1f2b83fe9e77a1b2ba2e6cb2af3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ruoyu Sun",
+      "Zhi-Quan Luo",
+      "Yinyu Ye"
+    ],
+    "locator": "§3.3, Conjecture 3.1, equation (37), PDF p. 20. The semidefinite order is defined in §1.3, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Sun, Luo, and Ye pose equation (37) as Conjecture 3.1 and prove the bound by the first power of the mean in Lemma 3. The cited fixed TrureTuring declaration refutes the conjecture with three projections on three-dimensional real space.",
+    "revision": "23caab8389b538b791bb04a9e01fdceaf99636f4",
+    "sha256": "c1535423d50eb72a9f9dccdae49382581cc7e8a52357578fc9493277a8f61895"
+  },
+  "source_digest": "c1535423d50eb72a9f9dccdae49382581cc7e8a52357578fc9493277a8f61895",
+  "sources": {
+    "README.md": {
+      "sha256": "c1535423d50eb72a9f9dccdae49382581cc7e8a52357578fc9493277a8f61895"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.PosDef\nimport Mathlib.Algebra.Star.StarProjection\n\nopen Matrix\nopen scoped BigOperators\n\nnoncomputable def projectionAMGMMean {n N : ℕ} (P : Fin n → Matrix (Fin N) (Fin N) ℝ) :=\n  ((n : ℝ)⁻¹) • ∑ i, P i\n\nnoncomputable def projectionAMGMPermutationAverage {n N : ℕ}\n    (P : Fin n → Matrix (Fin N) (Fin N) ℝ) :=\n  ((n.factorial : ℝ)⁻¹) • ∑ σ : Equiv.Perm (Fin n),\n    (List.ofFn (fun k => P (σ k))).reverse.prod\n\n/-- Sun–Luo–Ye, arXiv:1503.06387v3, Conjecture 3.1, equation (37). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n N : ℕ) (P : Fin n → Matrix (Fin N) (Fin N) ℝ),\n    1 ≤ n → (∀ i, (P i)ᵀ = P i ∧ P i * P i = P i) →\n      (projectionAMGMMean P ^ n - projectionAMGMPermutationAverage P).PosSemidef\n",
+    "state": "preparing",
+    "target_digest": "1a7247b18cb0067a1300b6b165dbd3b4280fc1f2b83fe9e77a1b2ba2e6cb2af3"
+  },
+  "target_id": "proposition"
+}
