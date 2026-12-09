@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case n = 1 gives equality. The extra Lean instance N = 0 uses empty matrices and satisfies the comparison trivially.",
+      "clause": "family",
+      "conclusion": "Every family on this domain that satisfies the projection hypotheses is subject to the displayed semidefinite comparison.",
+      "definitions": "The domain Fin n represents the indices 1 through n by a shift of one. The two Fin N indices give a common square matrix shape.",
+      "dependencies": "The frozen file uses natural-number finite index types, real square matrices, and finite summation from the imported Mathlib modules.",
+      "hypotheses": "The premise 1 ≤ n specifies the positive factor count needed to form the ordinary reciprocal arithmetic weight in equation (37).",
+      "nonvacuity": "The constant zero and identity matrix families both satisfy the projection hypotheses for every positive count and dimension.",
+      "quantifiers": "The count n, dimension N, and projection family P are universally quantified. The count and dimension vary independently.",
+      "scope_and_credit": "The independent count and dimension are those of Sun, Luo, and Ye’s v3 Conjecture 3.1. The block construction in Claim 4.1 has its own narrower domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The projection hypotheses include rank zero and full rank, and both equalities hold for the empty matrix in dimension zero.",
+      "clause": "projection",
+      "conclusion": "The projection equations are hypotheses for the positive-semidefinite comparison of the two averages specified by equation (37).",
+      "definitions": "A real matrix is an orthogonal projection exactly when it is symmetric under transpose and idempotent under matrix multiplication.",
+      "dependencies": "Mathlib supplies the matrix transpose, multiplication and scalar field operations. The Lean target states the two equalities directly.",
+      "hypotheses": "The proof of Lemma 3 uses idempotence and the transpose identity for these projections. Claim 4.1 exhibits projections of the form I − AᵢAᵢᵀ.",
+      "nonvacuity": "Constant zero and identity families are admissible. The target therefore has actual matrix families satisfying the quantified premises.",
+      "quantifiers": "The two projection equalities are required for every i : Fin n in the universally quantified family.",
+      "scope_and_credit": "The paper’s unrestricted conjecture permits every rank. The normalization and nonsingularity premises in Claim 4.1 belong to its application.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the unique permutation has a single factor. For general n, transposition reverses each word and reversal permutes the summation set.",
+      "clause": "permutation-product-average",
+      "conclusion": "This average is the left-hand side of equation (37), hence it occurs as the subtracted term in the difference that Lean tests.",
+      "definitions": "The real inverse factorial specifies uniform weights. Reversing the indexed list before multiplying places the first visited factor on the right.",
+      "dependencies": "Mathlib’s finite sums and permutation type provide the index set. The ordered List.prod implements matrix multiplication in the displayed order.",
+      "hypotheses": "The factors come from a common family with positive length and share the same real square dimensions, so each ordered matrix word is defined.",
+      "nonvacuity": "The identity permutation belongs to the finite summation set for each n, and its positive cardinality is n factorial.",
+      "quantifiers": "The finite sum ranges over every permutation of the factor index set, corresponding to Γ in §2.1, equation (4).",
+      "scope_and_credit": "Sun, Luo, and Ye specify uniform permutation sampling in §2.1 and use the full uniform permutation product sum in (37).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the mean is the single projection and the power leaves it unchanged. An identity family gives the identity at any positive n.",
+      "clause": "powered-arithmetic-mean",
+      "conclusion": "The powered mean is the right-hand side in equation (37) and the first term in the Lean subtraction.",
+      "definitions": "The frozen definition multiplies the finite sum by the reciprocal of the real cast of n. The target raises that matrix mean to the power n.",
+      "dependencies": "Real scalar multiplication scales the matrix sum, and the matrix monoid power implements repeated multiplication.",
+      "hypotheses": "A positive n gives the ordinary reciprocal weight, and the common square shape allows natural-number matrix powers.",
+      "nonvacuity": "This mean and its power are defined for every admissible family, including those whose factors do not commute.",
+      "quantifiers": "The sum in projectionAMGMMean runs over every i : Fin n, and the exponent equals the same universally quantified factor count n.",
+      "scope_and_credit": "Equation (37) is the nth-power comparison conjectured by Sun, Luo, and Ye. Their Lemma 3, equation (52), bounds the average by the first power.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the difference vanishes, and in dimension zero the difference is the unique empty matrix with identically zero quadratic form.",
+      "clause": "semidefinite-comparison",
+      "conclusion": "The permutation average is below the power of the arithmetic mean in semidefinite order. Lean subtracts the permutation average from the powered mean.",
+      "definitions": "The order in §1.3 uses the larger matrix minus the smaller one. The powered mean is symmetric and transpose pairs each word with a reversed word in the uniform sum.",
+      "dependencies": "Matrix.PosSemidef in Mathlib requires Hermitian symmetry and nonnegative quadratic forms. Over the real numbers this is the paper’s condition.",
+      "hypotheses": "The comparison follows in the proposition only after the positive count and pointwise symmetric idempotence premises are assumed.",
+      "nonvacuity": "The premises are satisfiable. The fixed dimension-three instance in the upstream declaration has valid projections and violates the consequent.",
+      "quantifiers": "For every family satisfying the premises the difference must have nonnegative quadratic form on every real vector of the shared dimension.",
+      "scope_and_credit": "Sun, Luo, and Ye pose the assertion in equation (37). The registered TrureTuring result gives the formal negation of the same universal assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c6b906dca77088097c9e408cdb62afa8d2cac98afd17995f27ec91be040acd15",
+  "repository": "lean4human/L4H-20261209-162629-ADA5-SunLuoYeProjectionMatrixAMGM",
+  "reviewer_operation": "site-review-tTbEVnN32jQPLUQSoi8vhJNoT14waq6T67ZwjbyYvDI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses account for all of equation (37) and its scope. They cover a positive projection count and independent finite dimension, symmetry and idempotence of every projection, uniform weights and order for the full permutation average, the arithmetic mean and exponent, and the direction of the semidefinite difference defined in §1.3. The audited boundary cases are consistent with the formula, and the first-power bound in Lemma 3 has its own conclusion.",
+  "source_digest": "c1535423d50eb72a9f9dccdae49382581cc7e8a52357578fc9493277a8f61895",
+  "target_id": "proposition"
+}
